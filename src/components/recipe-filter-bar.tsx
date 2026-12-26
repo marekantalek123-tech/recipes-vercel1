@@ -1,7 +1,4 @@
-import { Link } from '@tanstack/react-router'
-import { PlusIcon } from 'lucide-react'
 import { ToggleChip } from '@/components/toggle-chip'
-import { Button } from '@/components/ui/button'
 import {
   Select,
   SelectContent,
@@ -102,15 +99,6 @@ export function RecipeFilterBar({
               #{tag}
             </ToggleChip>
           ))}
-          <Button
-            asChild
-            className="h-12 rounded-full bg-yolk lg:-my-1 px-6 text-base font-semibold text-yolk-foreground hover:bg-yolk/85 focus-visible:ring-yolk/60 has-[>svg]:px-5 motion-reduce:transition-none [&_svg:not([class*='size-'])]:size-5"
-          >
-            <Link to="/new">
-              <PlusIcon aria-hidden="true" />
-              Add recipe
-            </Link>
-          </Button>
         </div>
       </div>
     </div>
