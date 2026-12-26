@@ -2,11 +2,9 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import {
   ArrowLeftIcon,
   ClockIcon,
-  PencilIcon,
   PlayIcon,
   UsersIcon,
 } from 'lucide-react'
-import { DeleteRecipe } from '@/components/delete-recipe'
 import { IngredientList } from '@/components/ingredient-list'
 import { RecipePhoto } from '@/components/recipe-photo'
 import { RecipeVideo } from '@/components/recipe-video'
@@ -113,16 +111,6 @@ function RecipePage() {
                 </Link>
               </Button>
             )}
-            <Button variant="outline" size="lg" asChild>
-              <Link
-                to="/recipes/$recipeId/edit"
-                params={{ recipeId: String(recipe.id) }}
-              >
-                <PencilIcon aria-hidden="true" />
-                Edit
-              </Link>
-            </Button>
-            <DeleteRecipe recipe={recipe} />
           </div>
         </div>
         <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-secondary">
@@ -166,7 +154,7 @@ function RecipePage() {
               <p className="text-lg">
                 {recipe.videoUrl
                   ? 'No steps written down. Follow the video below.'
-                  : 'No steps written down yet. Edit the recipe to add them.'}
+                  : 'No steps written down yet.'}
               </p>
             )}
           </section>
