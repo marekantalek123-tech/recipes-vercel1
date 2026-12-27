@@ -19,6 +19,17 @@ import { formatMinutes, timeLimits } from '@/lib/recipe-schema'
 
 const allCuisines = '__all__'
 
+// Matched against recipe tags, so a recipe shows only if it is labelled
+const diets = [
+  'vegan', 'vegetarian', 'pescatarian', 'keto', 'low-carb', 'paleo',
+  'mediterranean', 'high-protein', 'low-fat', 'low-sodium', 'low-fodmap',
+  'low-histamine', 'sugar-free', 'halal', 'kosher', 'raw', 'whole30',
+  'gluten-free', 'wheat-free', 'lactose-free', 'dairy-free', 'egg-free',
+  'nut-free', 'peanut-free', 'soy-free', 'fish-free', 'shellfish-free',
+  'mollusc-free', 'sesame-free', 'mustard-free', 'celery-free', 'lupin-free',
+  'sulphite-free', 'fructose-free', 'corn-free', 'nightshade-free',
+]
+
 export function RecipeFilterBar({
   filters,
   cuisines,
@@ -31,6 +42,8 @@ export function RecipeFilterBar({
   onChange: (change: Partial<RecipeFilters>) => void
 }) {
   const activeTags = filters.tags ?? []
+  const activeDiets = activeTags.filter((tag) => diets.includes(tag))
+  const otherTags = activeTags.filter((tag) => !diets.includes(tag))
 
   function toggleTag(tag: string) {
     const next = activeTags.includes(tag)
@@ -40,7 +53,7 @@ export function RecipeFilterBar({
   }
 
   return (
-    <div className="grid pt-3 pb-4 gap-x-10 gap-y-5 sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_auto_1fr]">
+    <div className="grid pt-3 pb-4 items-start gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-[auto_auto_auto_auto] lg:justify-start">
       <div role="group" aria-labelledby="filter-time">
         <p id="filter-time" className="mb-2 text-sm font-semibold">
           Ready within
@@ -91,8 +104,49 @@ export function RecipeFilterBar({
 
       <div
         role="group"
+        aria-labelledby="filter-diets"
+        className="min-w-0"
+      >
+        <p id="filter-diets" className="mb-2 text-sm font-semibold">
+          Diets and intolerances
+        </p>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="outline"
+              aria-labelledby="filter-diets filter-diets-value"
+              className="h-10 w-full justify-between bg-card font-normal sm:w-48"
+            >
+              <span id="filter-diets-value" className="truncate">
+                {activeDiets.length > 0
+                  ? activeDiets.join(', ')
+                  : 'Any diet'}
+              </span>
+              <ChevronDownIcon aria-hidden="true" className="opacity-50" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="max-h-72 w-52">
+            {diets.map((tag) => (
+              <DropdownMenuCheckboxItem
+                key={tag}
+                checked={activeTags.includes(tag)}
+                onCheckedChange={() => toggleTag(tag)}
+                onSelect={(event) => event.preventDefault()}
+              >
+                {tag}
+              </DropdownMenuCheckboxItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <p className="mt-1 text-xs sm:max-w-48">
+          Labels are not verified. Check ingredients for allergies.
+        </p>
+      </div>
+
+      <div
+        role="group"
         aria-labelledby="filter-tags"
-        className="min-w-0 sm:col-span-2 lg:col-span-1"
+        className="min-w-0"
       >
         <p id="filter-tags" className="mb-2 text-sm font-semibold">
           Tags
@@ -105,15 +159,15 @@ export function RecipeFilterBar({
               className="h-10 w-full justify-between bg-card font-normal sm:w-48"
             >
               <span id="filter-tags-value" className="truncate">
-                {activeTags.length > 0
-                  ? activeTags.map((tag) => `#${tag}`).join(' ')
+                {otherTags.length > 0
+                  ? otherTags.map((tag) => `#${tag}`).join(' ')
                   : 'All tags'}
               </span>
               <ChevronDownIcon aria-hidden="true" className="opacity-50" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="w-48">
-            {tags.map((tag) => (
+            {tags.filter((tag) => !diets.includes(tag)).map((tag) => (
               <DropdownMenuCheckboxItem
                 key={tag}
                 checked={activeTags.includes(tag)}
