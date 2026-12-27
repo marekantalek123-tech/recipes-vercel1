@@ -53,21 +53,3 @@ export const createRecipe = createServerFn({ method: 'POST' })
       .returning({ id: recipes.id })
     return row
   })
-
-export const updateRecipe = createServerFn({ method: 'POST' })
-  .validator(recipeId.extend({ recipe: recipeInput }))
-  .handler(async ({ data }) => {
-    const [row] = await db
-      .update(recipes)
-      .set(data.recipe)
-      .where(eq(recipes.id, data.id))
-      .returning({ id: recipes.id })
-    if (!row) throw new Error('Recipe not found')
-    return row
-  })
-
-export const deleteRecipe = createServerFn({ method: 'POST' })
-  .validator(recipeId)
-  .handler(async ({ data }) => {
-    await db.delete(recipes).where(eq(recipes.id, data.id))
-  })

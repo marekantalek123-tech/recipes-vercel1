@@ -19,7 +19,7 @@ import {
   type Recipe,
   type RecipeInput,
 } from '@/lib/recipe-schema'
-import { createRecipe, updateRecipe } from '@/lib/recipes.functions'
+import { createRecipe } from '@/lib/recipes.functions'
 
 type FieldName = keyof RecipeInput
 type Errors = Partial<Record<FieldName, string>>
@@ -103,9 +103,7 @@ export function RecipeForm({ recipe }: { recipe?: Recipe }) {
 
     setSaving(true)
     try {
-      const { id } = recipe
-        ? await updateRecipe({ data: { id: recipe.id, recipe: result.data } })
-        : await createRecipe({ data: result.data })
+      const { id } = await createRecipe({ data: result.data })
       // Drop cached pages so the list and the recipe both load the new version.
       router.clearCache()
       await navigate({
@@ -113,7 +111,7 @@ export function RecipeForm({ recipe }: { recipe?: Recipe }) {
         params: { recipeId: String(id) },
         replace: true,
       })
-      toast.success(recipe ? 'Changes saved' : 'Recipe saved')
+      toast.success('Recipe saved')
     } catch {
       setSaveFailed(true)
       setSaving(false)
