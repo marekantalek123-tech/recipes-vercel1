@@ -1,4 +1,12 @@
+import { ChevronDownIcon } from 'lucide-react'
 import { ToggleChip } from '@/components/toggle-chip'
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import {
   Select,
   SelectContent,
@@ -32,7 +40,7 @@ export function RecipeFilterBar({
   }
 
   return (
-    <div className="grid pt-1 pb-4 gap-x-10 gap-y-5 sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_auto_1fr]">
+    <div className="grid pt-3 pb-4 gap-x-10 gap-y-5 sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_auto_1fr]">
       <div role="group" aria-labelledby="filter-time">
         <p id="filter-time" className="mb-2 text-sm font-semibold">
           Ready within
@@ -89,17 +97,34 @@ export function RecipeFilterBar({
         <p id="filter-tags" className="mb-2 text-sm font-semibold">
           Tags
         </p>
-        <div className="flex flex-wrap items-center gap-2">
-          {tags.map((tag) => (
-            <ToggleChip
-              key={tag}
-              pressed={activeTags.includes(tag)}
-              onClick={() => toggleTag(tag)}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="outline"
+              aria-labelledby="filter-tags filter-tags-value"
+              className="h-10 w-full justify-between bg-card font-normal sm:w-48"
             >
-              #{tag}
-            </ToggleChip>
-          ))}
-        </div>
+              <span id="filter-tags-value" className="truncate">
+                {activeTags.length > 0
+                  ? activeTags.map((tag) => `#${tag}`).join(' ')
+                  : 'All tags'}
+              </span>
+              <ChevronDownIcon aria-hidden="true" className="opacity-50" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="w-48">
+            {tags.map((tag) => (
+              <DropdownMenuCheckboxItem
+                key={tag}
+                checked={activeTags.includes(tag)}
+                onCheckedChange={() => toggleTag(tag)}
+                onSelect={(event) => event.preventDefault()}
+              >
+                #{tag}
+              </DropdownMenuCheckboxItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </div>
   )
