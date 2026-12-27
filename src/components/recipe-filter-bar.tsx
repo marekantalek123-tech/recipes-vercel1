@@ -32,7 +32,7 @@ export function RecipeFilterBar({
   }
 
   return (
-    <div className="grid pt-3 pb-4 gap-x-10 gap-y-5 sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_auto_1fr]">
+    <div className="grid pt-8 pb-4 gap-x-10 gap-y-5 sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_auto_1fr]">
       <div role="group" aria-labelledby="filter-time">
         <p id="filter-time" className="mb-2 text-sm font-semibold">
           Ready within
